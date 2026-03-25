@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 import ffmpeg
 import numpy as np
-from score_lerobot_episodes.vlm import VLMInterface
 
 @dataclass
 class VideoSegment:
@@ -52,4 +51,3 @@ def iterate_frames_in_range(video_segment: VideoSegment, output_width=-1):
         process.wait()
     except ffmpeg.Error as e:
         print('FFmpeg Error:', e.stderr.decode('utf8'))
-

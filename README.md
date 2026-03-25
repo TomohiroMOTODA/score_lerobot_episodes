@@ -134,7 +134,7 @@ This will:
 - `--output`: Output directory for filtered dataset (default: None, no filtering)
 - `--threshold`: Minimum aggregate score to keep episodes (default: 0.5, range: 0.0-1.0)
 - `--nominal`: Expected episode duration in seconds (used for runtime scoring)
-- `--vision_type`: Vision scoring method, choices: `opencv` (default), `vlm_gemini`
+- `--vision_type`: Vision scoring method, choices: `opencv` (default, no Gemini dependency), `vlm_gemini`
 - `--policy_name`: Policy type for training (default: `act`)
 - `--overwrite`: Overwrite existing filtered dataset (default: True)
 - `--overwrite_checkpoint`: Overwrite existing training checkpoints (default: False)
@@ -310,8 +310,8 @@ You can customize training parameters by modifying `train.py`.
 ### Common Issues
 
 **1. ModuleNotFoundError: No module named 'google.generativeai'**
-- **Solution**: Install dependencies with `pip install -r requirements.txt`
-- If using VLM scoring, ensure `google-generativeai` is installed
+- **Solution**: If you want Gemini scoring, install dependencies with `pip install -r requirements.txt`
+- If you do not need Gemini scoring, run with `--vision_type opencv`
 
 **2. API rate limit errors with Gemini**
 - **Solution**: The free tier has restrictive limits. Consider:
@@ -371,4 +371,3 @@ LeRobot Episode Scoring Toolkit is distributed under the **Apache 2.0 License**.
 - **Issues**: [GitHub Issues](https://github.com/RoboticsData/score_lerobot_episodes/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/RoboticsData/score_lerobot_episodes/discussions)
 - **Documentation**: This README and inline code documentation
-

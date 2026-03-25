@@ -2,7 +2,6 @@ import argparse, pathlib, re, sys, warnings, cv2, numpy as np, pandas as pd
 import json
 from typing import Dict, List, Tuple
 
-from score_lerobot_episodes.vlm import VLMInterface
 from score_lerobot_episodes.data import organize_by_episode, load_dataset_hf, save_filtered_dataset, get_scorable_video_path, get_scorable_video_segment
 from score_lerobot_episodes.scores import score_task_success, score_visual_clarity, score_smoothness, score_path_efficiency, score_collision, score_runtime, score_joint_stability, score_gripper_consistency, score_idle_velocity, score_actuator_saturation
 from score_lerobot_episodes.scores import build_time_stats, DatasetScorer     # (your helper from the other file)
@@ -68,6 +67,7 @@ def main():
     if args.vision_type == 'opencv':
         vlm_interface = None
     else:
+        from score_lerobot_episodes.vlm import VLMInterface
         vlm_interface = VLMInterface(args.vision_type)
     scorer = DatasetScorer(vlm_interface, time_stats=time_stats)
 

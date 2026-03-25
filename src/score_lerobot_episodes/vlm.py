@@ -1,4 +1,4 @@
-import pathlib, base64, cv2, numpy as np, google.generativeai as genai
+import pathlib, base64, cv2, numpy as np
 from pydantic import BaseModel, Field
 import json
 import time
@@ -10,13 +10,20 @@ class ScoreOutput(BaseModel):
     score: float
 
 class VLMInterface:
-    # pick whichever model tier your quota allows
-    #_MODEL = genai.GenerativeModel("gemini-2.5-flash-preview-05-20")
-    _MODEL = genai.GenerativeModel("gemini-2.0-flash-lite")
-
     def __init__(self, vlm_type):
         # TODO: Support other vlm types, only gemini is supported now
         self.vlm_type = vlm_type
+        try:
+            import google.generativeai as genai
+        except ImportError as exc:
+            raise ImportError(
+                "Gemini scoring requires the optional dependency 'google-generativeai'. "
+                "Install it, or run with '--vision_type opencv'."
+            ) from exc
+
+        # pick whichever model tier your quota allows
+        # self._MODEL = genai.GenerativeModel("gemini-2.5-flash-preview-05-20")
+        self._MODEL = genai.GenerativeModel("gemini-2.0-flash-lite")
 
     @staticmethod
     def _load_mp4_bytes(path: str) -> bytes:

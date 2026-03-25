@@ -1,7 +1,6 @@
 import cv2
 import numpy as np
 import argparse, pathlib, re, sys, warnings, cv2, numpy as np, pandas as pd
-from score_lerobot_episodes.vlm import VLMInterface
 from score_lerobot_episodes.util import VideoSegment, iterate_frames_in_range
 
 ##SCORING FRAME FUNCTIONS
@@ -103,6 +102,8 @@ def score_visual_clarity(
     return 0.0 if not penalties else max(0.0, 1.0 - np.mean(penalties))
 
 if __name__ == '__main__':
+    from score_lerobot_episodes.vlm import VLMInterface
+
     score = score_visual_clarity(
         vp='input_video.mp4',
         sts=[{}],            # no state needed
